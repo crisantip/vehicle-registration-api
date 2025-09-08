@@ -1,0 +1,7 @@
+services:
+  api-academic-management:
+    image: csi/api-academic-management:latest
+    container_name:  api-academic-management
+    ports:
+      - "8184:8282"
+    restart: unless-stopped
