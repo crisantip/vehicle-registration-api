@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: API Academic Management
+  version: 1.0.0
+  description: API para gestión académica de estudiantes, cursos, calificaciones y autenticación.
+servers:
+  - url: localhost:8282
+
+tags:
+  - name: Students
+    description: Operaciones relacionadas con la gestión de Estudiantes
+
+paths:
+  /students:
+    get:
+      tags:
+        - Students
+      summary: Obtener todos los estudiantes de un curso
+      operationId: getAllCourseStudents
+      description: Dado el identificador de un curso, devuelve todos sus estudiantes
+      responses:
+        '200':
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseStudentResponse'
+
+components:
+  schemas:
+    CourseStudentResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        address:
+          type: string
