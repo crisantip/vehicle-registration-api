@@ -1,5 +1,5 @@
 spring:
   application:
-    name: AAM
+    name: AMT
   profiles:
     active: dev

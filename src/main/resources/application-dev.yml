@@ -1,2 +1,17 @@
 server:
   port: 8282
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${app.config.database.server}:${app.config.database.port}/${app.config.database.name}
+    username: ${app.config.database.username}
+    password: ${app.config.database.password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+springdoc:
+  swagger-ui:
+    url: /openapi/api.yaml

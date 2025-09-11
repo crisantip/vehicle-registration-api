@@ -1,7 +1,26 @@
 services:
-  api-academic-management:
-    image: csi/api-academic-management:latest
-    container_name:  api-academic-management
+  micro:
+    image: csi/api-matriculacion-vehicular:latest
+    container_name: api-matriculacion-vehicular
     ports:
       - "8184:8282"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      APP_CONFIG_DATABASE_SERVER: ${APP_CONFIG_DATABASE_SERVER}
+      APP_CONFIG_DATABASE_PORT: ${APP_CONFIG_DATABASE_PORT}
+      APP_CONFIG_DATABASE_NAME: ${APP_CONFIG_DATABASE_NAME}
+      APP_CONFIG_DATABASE_USERNAME: ${APP_CONFIG_DATABASE_USERNAME}
+      APP_CONFIG_DATABASE_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-matriculacion-vehicular
+    environment:
+      MYSQL_DATABASE: ${APP_CONFIG_DATABASE_NAME}
+      MYSQL_ROOT_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
+    ports:
+      - "${APP_CONFIG_DATABASE_PORT}:3306"
     restart: unless-stopped

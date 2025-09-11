@@ -1,41 +1,56 @@
 openapi: 3.0.0
 info:
-  title: API Academic Management
+  title: API Matriculación Vehicular
   version: 1.0.0
-  description: API para gestión académica de estudiantes, cursos, calificaciones y autenticación.
+  description: API para la gestión de revisión técnica y matriculación vehicular.
 servers:
-  - url: localhost:8282
+  - url: http://localhost:8282
 
 tags:
-  - name: Students
-    description: Operaciones relacionadas con la gestión de Estudiantes
+  - name: Rubros
+    description: Rubros asociados a los vehículos
 
 paths:
-  /students:
+  /rubros/{idVehiculo}:
     get:
       tags:
-        - Students
-      summary: Obtener todos los estudiantes de un curso
-      operationId: getAllCourseStudents
-      description: Dado el identificador de un curso, devuelve todos sus estudiantes
+        - Rubros
+      summary: Obtiene los rubros de un vehiculo
+      operationId: obtenerRubros
+      description: Devuelve una lista de rubros de un vehículo dado su identificador
+      parameters:
+        - name: idVehiculo
+          description: Placa del vehículo
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[A-Z]{3}[0-9]{4}"
+            example: 'PDA2023'
       responses:
         '200':
-          description: List of students
+          description: Lista de rubros
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/CourseStudentResponse'
+                  $ref: '#/components/schemas/RubroVehiculo'
+        '204':
+          description: No hay rubros
+        '500':
+          description: Error al obtener rubros
 
 components:
   schemas:
-    CourseStudentResponse:
+    RubroVehiculo:
       type: object
       properties:
-        id:
-          type: integer
-        name:
+        nombre:
           type: string
-        address:
+        tipo:
+          type: string
+        valor:
+          type: number
+        estado:
           type: string
