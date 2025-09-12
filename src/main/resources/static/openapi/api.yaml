@@ -18,7 +18,7 @@ paths:
       tags:
         - Rubros
       summary: Obtiene los rubros de un vehiculo
-      operationId: obtenerRubros
+      operationId: getRubros
       description: Devuelve una lista de rubros de un vehículo dada su placa
       parameters:
         - name: placa
@@ -69,6 +69,25 @@ paths:
           description: Error al obtener rubros
 
   /citas:
+    get:
+      tags:
+        - Citas
+      summary: Obtener todas las citas
+      operationId: getCitas
+      description: Devuelve una lista de todas las citas programadas
+      responses:
+        '200':
+          description: Lista de citas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CitaResponse'
+        '204':
+          description: No hay citas
+        '500':
+          description: Error interno del servidor
     post:
       tags:
         - Citas

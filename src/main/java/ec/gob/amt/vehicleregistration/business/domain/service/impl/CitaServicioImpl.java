@@ -20,6 +20,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -32,6 +33,13 @@ public class CitaServicioImpl implements CitaServicio {
     private final RubroServicio rubroServicio;
     
     private static final DateTimeFormatter FECHA_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    @Override
+    public List<CitaResponse> obtenerCitas() {
+        return citaRepository.findAll().stream()
+                .map(citaMapper::toResponse)
+                .toList();
+    }
 
     @Override
     public CitaResponse crearCita(CitaRequest request) {

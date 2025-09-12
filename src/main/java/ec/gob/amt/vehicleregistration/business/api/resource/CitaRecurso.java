@@ -7,6 +7,8 @@ import ec.gob.amt.vehicleregistration.api.CitasApi;
 import ec.gob.amt.vehicleregistration.business.domain.service.CitaServicio;
 import ec.gob.amt.vehicleregistration.model.CitaRequest;
 import ec.gob.amt.vehicleregistration.model.CitaResponse;
+
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,6 +20,15 @@ import static org.springframework.http.HttpStatus.CREATED;
 public class CitaRecurso implements CitasApi {
 
     private final CitaServicio citaServicio;
+
+    @Override
+    public ResponseEntity<List<CitaResponse>> getCitas() {
+        var citas = citaServicio.obtenerCitas();
+        if (citas.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(citas);
+    }
 
     @Override
     public ResponseEntity<CitaResponse> createCita(CitaRequest citaRequest) {
