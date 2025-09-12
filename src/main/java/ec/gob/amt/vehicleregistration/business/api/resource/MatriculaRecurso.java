@@ -1,0 +1,24 @@
+package ec.gob.amt.vehicleregistration.business.api.resource;
+
+import ec.gob.amt.vehicleregistration.api.MatriculasApi;
+import ec.gob.amt.vehicleregistration.business.domain.service.MatriculaServicio;
+import ec.gob.amt.vehicleregistration.model.MatriculaRequest;
+import ec.gob.amt.vehicleregistration.model.MatriculaResponse;
+import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import static org.springframework.http.HttpStatus.CREATED;
+
+@RestController
+@AllArgsConstructor
+public class MatriculaRecurso implements MatriculasApi {
+
+    private final MatriculaServicio matriculaServicio;
+
+    @Override
+    public ResponseEntity<MatriculaResponse> createMatricula(MatriculaRequest matriculaRequest) {
+        var matricula = matriculaServicio.createMatricula(matriculaRequest);
+        return new ResponseEntity<>(matricula, CREATED);
+    }
+}

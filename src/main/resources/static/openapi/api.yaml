@@ -11,6 +11,8 @@ tags:
     description: Rubros asociados a los vehículos
   - name: Citas
     description: Gestión de citas para revisión técnica
+  - name: Matriculas
+    description: Gestión de matrículas vehiculares
 
 paths:
   /rubros/{placa}:
@@ -149,6 +151,35 @@ paths:
         '500':
           description: Error interno del servidor
 
+  /matriculas:
+    post:
+      tags:
+        - Matriculas
+      summary: Registrar una nueva matrícula
+      operationId: createMatricula
+      description: Registra una nueva matrícula vehicular
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatriculaRequest'
+      responses:
+        '201':
+          description: Matrícula registrada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatriculaResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Error interno del servidor
+
 components:
   schemas:
     RubroVehiculo:
@@ -223,3 +254,29 @@ components:
         hora:
           type: string
           example: "14:00:00"
+    MatriculaRequest:
+      type: object
+      required:
+        - placa
+      properties:
+        placa:
+          type: string
+          pattern: "^[A-Z]{3}[0-9]{4}$"
+          example: "PDA2023"
+          description: "Placa del vehículo (3 letras mayúsculas + 4 números)"
+    MatriculaResponse:
+      type: object
+      properties:
+        idMatricula:
+          type: integer
+          example: 1
+        placa:
+          type: string
+          example: "PDA2023"
+        anio:
+          type: integer
+          example: 2024
+        estado:
+          type: string
+          enum: ["REVISION_DOCUMENTOS", "RECHAZADO_RTV", "APROBADO_RTV", "MATRICULADO"]
+          example: "REVISION_DOCUMENTOS"
