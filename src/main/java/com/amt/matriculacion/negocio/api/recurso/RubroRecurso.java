@@ -19,13 +19,13 @@ public class RubroRecurso implements RubrosApi {
     private final RubroServicio rubroServicio;
 
     @Override
-    public ResponseEntity<List<RubroVehiculo>> obtenerRubros(String idVehiculo) {
+    public ResponseEntity<List<RubroVehiculo>> obtenerRubros(String placa) {
         try {
-            var clientes = rubroServicio.obtenerRubros(idVehiculo);
-            if (clientes.isEmpty()) {
+            var rubros = rubroServicio.obtenerRubros(placa);
+            if (rubros.isEmpty()) {
                 return ResponseEntity.noContent().build();
             }
-            return ResponseEntity.ok(clientes);
+            return ResponseEntity.ok(rubros);
         } catch (Exception e) {
             log.error("Error al obtener los rubros para el vehiculo.", e);
             return ResponseEntity.internalServerError().build();

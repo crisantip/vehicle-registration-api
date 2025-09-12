@@ -6,5 +6,5 @@ import com.amt.matriculacion.model.RubroVehiculo;
 
 public interface RubroServicio {
 
-    List<RubroVehiculo> obtenerRubros(String idVehiculo);
+    List<RubroVehiculo> obtenerRubros(String placa);
 }

@@ -11,22 +11,25 @@ tags:
     description: Rubros asociados a los vehículos
 
 paths:
-  /rubros/{idVehiculo}:
+  /rubros/{placa}:
     get:
       tags:
         - Rubros
       summary: Obtiene los rubros de un vehiculo
       operationId: obtenerRubros
-      description: Devuelve una lista de rubros de un vehículo dado su identificador
+      description: Devuelve una lista de rubros de un vehículo dada su placa
       parameters:
-        - name: idVehiculo
-          description: Placa del vehículo
+        - name: placa
+          description: "Placa del vehículo. Debe tener el formato: 3 letras mayúsculas seguidas de 4 números (ej: ABC1234)"
           in: path
           required: true
           schema:
             type: string
-            pattern: "^[A-Z]{3}[0-9]{4}"
+            pattern: "^[A-Z]{3}[0-9]{4}$"
             example: 'PDA2023'
+            title: "Placa del vehículo"
+            description: "Formato requerido: 3 letras mayúsculas + 4 números"
+
       responses:
         '200':
           description: Lista de rubros
@@ -38,6 +41,12 @@ paths:
                   $ref: '#/components/schemas/RubroVehiculo'
         '204':
           description: No hay rubros
+        '400':
+          description: Formato de placa inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorValidacion'
         '500':
           description: Error al obtener rubros
 
@@ -54,3 +63,15 @@ components:
           type: number
         estado:
           type: string
+    ErrorValidacion:
+      type: object
+      properties:
+        campo:
+          type: string
+          example: "campo x"
+        mensaje:
+          type: string
+          example: "No cumple con el formato especificado"
+        valorRecibido:
+          type: string
+          example: "abc123"

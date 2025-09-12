@@ -17,7 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 public class RubroServicioImpl implements RubroServicio {
 
     @Override
-    public List<RubroVehiculo> obtenerRubros(String idVehiculo) {
+    public List<RubroVehiculo> obtenerRubros(String placa) {
         return List.of(
                 new RubroVehiculo()
                         .nombre("SRI")
