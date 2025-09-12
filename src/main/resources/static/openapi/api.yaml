@@ -69,7 +69,7 @@ components:
     RubroVehiculo:
       type: object
       properties:
-        nombre:
+        rubro:
           type: string
         tipo:
           type: string

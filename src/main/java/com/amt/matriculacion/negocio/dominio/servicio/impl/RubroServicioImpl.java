@@ -20,12 +20,12 @@ public class RubroServicioImpl implements RubroServicio {
     public List<RubroVehiculo> obtenerRubros(String placa, String tipo, String estado) {
         var rubros = List.of(
                 new RubroVehiculo()
-                        .nombre("SRI")
+                        .rubro("SRI")
                         .tipo("impuesto")
                         .valor(new BigDecimal(500))
                         .estado("PENDIENTE"),
                 new RubroVehiculo()
-                        .nombre("FONDO VIAL")
+                        .rubro("FONDO VIAL")
                         .tipo("impuesto")
                         .valor(new BigDecimal(500))
                         .estado("PAGADO")
