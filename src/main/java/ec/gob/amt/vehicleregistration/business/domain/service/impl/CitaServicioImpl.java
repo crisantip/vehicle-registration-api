@@ -60,9 +60,7 @@ public class CitaServicioImpl implements CitaServicio {
             throw new ValidationException("fecha", fecha, "No se puede convertir el valor a una fecha válida");
         }
     }
-    
 
-    
     private void validarRubrosPendientes(String cedula, String placa) {
         var rubrosPendientes = rubroServicio.obtenerRubros(placa, null, "PENDIENTE");
         if (!rubrosPendientes.isEmpty()) {

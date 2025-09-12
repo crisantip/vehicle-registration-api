@@ -15,7 +15,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessError;
 import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
 import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
-import ec.gob.amt.vehicleregistration.model.ErrorValidacion;
+import ec.gob.amt.vehicleregistration.model.ValidationError;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 
@@ -33,65 +33,65 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ErrorValidacion> handleConstraintViolation(ConstraintViolationException ex) {
+    public ResponseEntity<ValidationError> handleConstraintViolation(ConstraintViolationException ex) {
         var violation = ex.getConstraintViolations().iterator().next();
         String campo = extractFieldName(violation.getPropertyPath().toString());
         String valorRecibido = String.valueOf(violation.getInvalidValue());
         String mensaje = violation.getMessage();
         
-        ErrorValidacion error = new ErrorValidacion()
-                .mensaje(mensaje)
-                .campo(campo)
-                .valorRecibido(valorRecibido);
+        ValidationError error = new ValidationError()
+                .message(mensaje)
+                .field(campo)
+                .receivedValue(valorRecibido);
         
         return ResponseEntity.badRequest().body(error);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseBody
-    public ResponseEntity<List<ErrorValidacion>> handlerValidationExceptions(MethodArgumentNotValidException ex) {
+    public ResponseEntity<List<ValidationError>> handlerValidationExceptions(MethodArgumentNotValidException ex) {
         var errors = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(error -> new ErrorValidacion()
-                        .mensaje(error.getDefaultMessage())
-                        .campo(error.getField())
-                        .valorRecibido(String.valueOf(error.getRejectedValue()))
+                .map(error -> new ValidationError()
+                        .message(error.getDefaultMessage())
+                        .field(error.getField())
+                        .receivedValue(String.valueOf(error.getRejectedValue()))
                 )
                 .collect(Collectors.toList());
         return ResponseEntity.badRequest().body(errors);
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ErrorValidacion> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException ex) {
+    public ResponseEntity<ValidationError> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException ex) {
         String campo = ex.getName();
         String valorRecibido = String.valueOf(ex.getValue());
         String mensaje = "Formato inválido";
         
-        ErrorValidacion error = new ErrorValidacion()
-                .mensaje(mensaje)
-                .campo(campo)
-                .valorRecibido(valorRecibido);
+        ValidationError error = new ValidationError()
+                .message(mensaje)
+                .field(campo)
+                .receivedValue(valorRecibido);
         
         return ResponseEntity.badRequest().body(error);
     }
     
     @ExceptionHandler(ValidationException.class)
-    public ResponseEntity<ErrorValidacion> handleValidation(ValidationException ex) {
-        ErrorValidacion error = new ErrorValidacion()
-                .mensaje(ex.getMessage())
-                .campo(ex.getCampo())
-                .valorRecibido(ex.getValorRecibido());
+    public ResponseEntity<ValidationError> handleValidation(ValidationException ex) {
+        ValidationError error = new ValidationError()
+                .message(ex.getMessage())
+                .field(ex.getCampo())
+                .receivedValue(ex.getValorRecibido());
         
         return ResponseEntity.badRequest().body(error);
     }
     
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorValidacion> handleIllegalArgument(IllegalArgumentException ex) {
-        ErrorValidacion error = new ErrorValidacion()
-                .mensaje(ex.getMessage())
-                .campo("validacion")
-                .valorRecibido("");
+    public ResponseEntity<ValidationError> handleIllegalArgument(IllegalArgumentException ex) {
+        ValidationError error = new ValidationError()
+                .message(ex.getMessage())
+                .field("validacion")
+                .receivedValue("");
         
         return ResponseEntity.badRequest().body(error);
     }
@@ -103,11 +103,11 @@ public class GlobalExceptionHandler {
     }
     
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ErrorValidacion> handleIllegalState(IllegalStateException ex) {
-        ErrorValidacion error = new ErrorValidacion()
-                .mensaje(ex.getMessage())
-                .campo("estado")
-                .valorRecibido("");
+    public ResponseEntity<ValidationError> handleIllegalState(IllegalStateException ex) {
+        ValidationError error = new ValidationError()
+                .message(ex.getMessage())
+                .field("estado")
+                .receivedValue("");
         
         return ResponseEntity.unprocessableEntity().body(error);
     }

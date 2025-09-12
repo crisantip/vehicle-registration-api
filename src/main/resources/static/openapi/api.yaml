@@ -64,7 +64,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorValidacion'
+                $ref: '#/components/schemas/ValidationError'
         '500':
           description: Error al obtener rubros
 
@@ -93,13 +93,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorValidacion'
+                $ref: '#/components/schemas/ValidationError'
         '409':
           description: Vehículo tiene rubros pendientes de pago
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorValidacion'
+                $ref: '#/components/schemas/ValidationError'
         '500':
           description: Error interno del servidor
 
@@ -118,16 +118,16 @@ components:
         estado:
           type: string
           enum: ["PAGADO", "PENDIENTE"]
-    ErrorValidacion:
+    ValidationError:
       type: object
       properties:
-        campo:
+        field:
           type: string
-          example: "campo x"
-        mensaje:
+          example: "field x"
+        message:
           type: string
-          example: "No cumple con el formato especificado"
-        valorRecibido:
+          example: "Does not comply with the specified format"
+        receivedValue:
           type: string
           example: "abc123"
     CitaRequest:
