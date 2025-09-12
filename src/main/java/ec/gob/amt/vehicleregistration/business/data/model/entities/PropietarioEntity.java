@@ -1,4 +1,4 @@
-package com.amt.matriculacion.negocio.data.model.entities;
+package ec.gob.amt.vehicleregistration.business.data.model.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;

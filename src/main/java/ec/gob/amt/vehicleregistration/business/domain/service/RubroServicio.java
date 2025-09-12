@@ -1,8 +1,8 @@
-package com.amt.matriculacion.negocio.dominio.servicio;
+package ec.gob.amt.vehicleregistration.business.domain.service;
 
 import java.util.List;
 
-import com.amt.matriculacion.model.RubroVehiculo;
+import ec.gob.amt.vehicleregistration.model.RubroVehiculo;
 
 public interface RubroServicio {
 

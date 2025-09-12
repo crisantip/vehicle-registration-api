@@ -1,4 +1,4 @@
-package com.amt.matriculacion;
+package ec.gob.amt.vehicleregistration.business;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,17 +1,17 @@
-package com.amt.matriculacion.negocio.api.excepcion;
+package ec.gob.amt.vehicleregistration.business.api.exception;
 
-import com.amt.matriculacion.model.ErrorValidacion;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import ec.gob.amt.vehicleregistration.model.ErrorValidacion;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestControllerAdvice
-public class ManejadorExcepcionGlobal {
+public class GlobalExceptionHandler {
 
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ErrorValidacion> handleConstraintViolation(ConstraintViolationException ex) {

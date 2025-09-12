@@ -1,6 +1,6 @@
-package com.amt.matriculacion.negocio.data.repository;
+package ec.gob.amt.vehicleregistration.business.data.repository;
 
-import com.amt.matriculacion.negocio.data.model.entities.RubroVehiculoEntity;
+import ec.gob.amt.vehicleregistration.business.data.model.entities.RubroVehiculoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

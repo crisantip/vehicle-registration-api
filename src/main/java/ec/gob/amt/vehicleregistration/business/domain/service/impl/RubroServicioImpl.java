@@ -1,15 +1,14 @@
-package com.amt.matriculacion.negocio.dominio.servicio.impl;
+package ec.gob.amt.vehicleregistration.business.domain.service.impl;
 
 import java.util.List;
 
-import com.amt.matriculacion.negocio.data.model.entities.RubroVehiculoEntity;
-import com.amt.matriculacion.negocio.data.repository.RubroVehiculoRepository;
-import com.amt.matriculacion.negocio.dominio.mapeador.RubroVehiculoMapper;
-import com.amt.matriculacion.negocio.dominio.servicio.RubroServicio;
-import com.amt.matriculacion.model.RubroVehiculo;
-
+import ec.gob.amt.vehicleregistration.business.data.model.entities.RubroVehiculoEntity;
+import ec.gob.amt.vehicleregistration.business.data.repository.RubroVehiculoRepository;
+import ec.gob.amt.vehicleregistration.business.domain.mapper.RubroVehiculoMapper;
+import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
 import org.springframework.stereotype.Service;
 
+import ec.gob.amt.vehicleregistration.model.RubroVehiculo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

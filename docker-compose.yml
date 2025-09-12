@@ -1,7 +1,7 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: mysql-matriculacion-vehicular
+    container_name: amt-mysql
     environment:
       MYSQL_DATABASE: ${APP_CONFIG_DATABASE_NAME}
       MYSQL_ROOT_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
@@ -15,7 +15,7 @@ services:
 
   liquibase:
     image: liquibase/liquibase:4.33
-    container_name: liquibase-matriculacion-vehicular
+    container_name: amt-liquibase
     volumes:
       - ./src/main/resources/db/changelog:/liquibase/changelog
     environment:
@@ -35,11 +35,11 @@ services:
       liquibase --search-path=/liquibase/changelog update
       '
 
-  micro:
-    image: csi/api-matriculacion-vehicular:latest
-    container_name: api-matriculacion-vehicular
+  api:
+    image: amt/vehicle-registration-api:latest
+    container_name: amt-api
     ports:
-      - "8184:8282"
+      - "8282:8282"
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
       APP_CONFIG_DATABASE_SERVER: ${APP_CONFIG_DATABASE_SERVER}

@@ -6,26 +6,13 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.5.5</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
-    <groupId>com.csip.apps</groupId>
-    <artifactId>api-matriculacion-vehicular</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>api-matriculacion-vehicular</name>
-    <description>API Matriculación Vehicular</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <groupId>ec.gob.amt</groupId>
+    <artifactId>vehicle-registration-api</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>vehicle-registration-api</name>
+    <description>Vehicle Registration API</description>
     <properties>
         <java.version>24</java.version>
     </properties>
@@ -141,8 +128,8 @@
                         <configuration>
                             <inputSpec>${project.basedir}/src/main/resources/static/openapi/api.yaml</inputSpec>
                             <generatorName>spring</generatorName>
-                            <apiPackage>com.amt.matriculacion.api</apiPackage>
-                            <modelPackage>com.amt.matriculacion.model</modelPackage>
+                            <apiPackage>ec.gob.amt.vehicleregistration.api</apiPackage>
+                            <modelPackage>ec.gob.amt.vehicleregistration.model</modelPackage>
                             <configOptions>
                                 <sourceFolder>src/gen/java/main</sourceFolder>
                                 <interfaceOnly>true</interfaceOnly>
