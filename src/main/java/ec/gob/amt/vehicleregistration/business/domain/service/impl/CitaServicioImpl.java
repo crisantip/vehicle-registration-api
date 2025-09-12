@@ -6,6 +6,8 @@ import ec.gob.amt.vehicleregistration.business.data.model.entities.VehiculoEntit
 import ec.gob.amt.vehicleregistration.business.data.repository.CitaRepository;
 import ec.gob.amt.vehicleregistration.business.data.repository.PropietarioRepository;
 import ec.gob.amt.vehicleregistration.business.data.repository.VehiculoRepository;
+import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
+import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
 import ec.gob.amt.vehicleregistration.business.domain.mapper.CitaMapper;
 import ec.gob.amt.vehicleregistration.business.domain.service.CitaServicio;
 import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
@@ -34,12 +36,12 @@ public class CitaServicioImpl implements CitaServicio {
     @Override
     public CitaResponse crearCita(CitaRequest request) {
         validarFechaValida(request.getFecha());
-        validarRubrosPendientes(request.getPlaca());
+        validarRubrosPendientes(request.getCedula(), request.getPlaca());
         
         PropietarioEntity propietario = propietarioRepository.findById(request.getCedula())
-            .orElseThrow(() -> new IllegalArgumentException("Propietario no encontrado"));
+            .orElseThrow(() -> new ValidationException("cedula", request.getCedula(), "Propietario no encontrado"));
         VehiculoEntity vehiculo = vehiculoRepository.findById(request.getPlaca())
-            .orElseThrow(() -> new IllegalArgumentException("Vehículo no encontrado"));
+            .orElseThrow(() -> new ValidationException("placa", request.getPlaca(), "Vehículo no encontrado"));
         
         CitaEntity entity = new CitaEntity();
         entity.setPropietario(propietario);
@@ -55,16 +57,16 @@ public class CitaServicioImpl implements CitaServicio {
         try {
             LocalDate.parse(fecha, FECHA_FORMATTER);
         } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Fecha inválida: " + fecha);
+            throw new ValidationException("fecha", fecha, "No se puede convertir el valor a una fecha válida");
         }
     }
     
 
     
-    private void validarRubrosPendientes(String placa) {
+    private void validarRubrosPendientes(String cedula, String placa) {
         var rubrosPendientes = rubroServicio.obtenerRubros(placa, null, "PENDIENTE");
         if (!rubrosPendientes.isEmpty()) {
-            throw new IllegalStateException("El vehículo tiene rubros pendientes de pago");
+            throw new BusinessException(String.format("El vehículo con placa %s del propietario con cédula %s tiene rubros pendientes de pago", placa, cedula));
         }
     }
 }

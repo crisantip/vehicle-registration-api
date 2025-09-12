@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessError;
+import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
+import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
 import ec.gob.amt.vehicleregistration.model.ErrorValidacion;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -71,6 +74,42 @@ public class GlobalExceptionHandler {
                 .valorRecibido(valorRecibido);
         
         return ResponseEntity.badRequest().body(error);
+    }
+    
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ErrorValidacion> handleValidation(ValidationException ex) {
+        ErrorValidacion error = new ErrorValidacion()
+                .mensaje(ex.getMessage())
+                .campo(ex.getCampo())
+                .valorRecibido(ex.getValorRecibido());
+        
+        return ResponseEntity.badRequest().body(error);
+    }
+    
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorValidacion> handleIllegalArgument(IllegalArgumentException ex) {
+        ErrorValidacion error = new ErrorValidacion()
+                .mensaje(ex.getMessage())
+                .campo("validacion")
+                .valorRecibido("");
+        
+        return ResponseEntity.badRequest().body(error);
+    }
+    
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<BusinessError> handleBusiness(BusinessException ex) {
+        BusinessError error = new BusinessError(ex.getMessage());
+        return ResponseEntity.unprocessableEntity().body(error);
+    }
+    
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ErrorValidacion> handleIllegalState(IllegalStateException ex) {
+        ErrorValidacion error = new ErrorValidacion()
+                .mensaje(ex.getMessage())
+                .campo("estado")
+                .valorRecibido("");
+        
+        return ResponseEntity.unprocessableEntity().body(error);
     }
 
     private String extractFieldName(String propertyPath) {
