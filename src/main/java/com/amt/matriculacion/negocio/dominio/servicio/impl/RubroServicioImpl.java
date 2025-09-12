@@ -1,8 +1,10 @@
 package com.amt.matriculacion.negocio.dominio.servicio.impl;
 
-import java.math.BigDecimal;
 import java.util.List;
 
+import com.amt.matriculacion.negocio.data.model.entities.RubroVehiculoEntity;
+import com.amt.matriculacion.negocio.data.repository.RubroVehiculoRepository;
+import com.amt.matriculacion.negocio.dominio.mapeador.RubroVehiculoMapper;
 import com.amt.matriculacion.negocio.dominio.servicio.RubroServicio;
 import com.amt.matriculacion.model.RubroVehiculo;
 
@@ -16,24 +18,29 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class RubroServicioImpl implements RubroServicio {
 
+    private final RubroVehiculoRepository repository;
+    private final RubroVehiculoMapper mapper;
+
     @Override
     public List<RubroVehiculo> obtenerRubros(String placa, String tipo, String estado) {
-        var rubros = List.of(
-                new RubroVehiculo()
-                        .rubro("SRI")
-                        .tipo("impuesto")
-                        .valor(new BigDecimal(500))
-                        .estado("PENDIENTE"),
-                new RubroVehiculo()
-                        .rubro("FONDO VIAL")
-                        .tipo("impuesto")
-                        .valor(new BigDecimal(500))
-                        .estado("PAGADO")
-        );
+        List<RubroVehiculoEntity> entities;
         
-        return rubros.stream()
-                .filter(rubro -> tipo == null || tipo.equals(rubro.getTipo()))
-                .filter(rubro -> estado == null || estado.equals(rubro.getEstado()))
+        if (tipo != null && estado != null) {
+            entities = repository.findByPlacaAndTipoAndEstado(placa, 
+                RubroVehiculoEntity.TipoRubro.valueOf(tipo), 
+                RubroVehiculoEntity.EstadoRubro.valueOf(estado));
+        } else if (tipo != null) {
+            entities = repository.findByPlacaAndTipo(placa, 
+                RubroVehiculoEntity.TipoRubro.valueOf(tipo));
+        } else if (estado != null) {
+            entities = repository.findByPlacaAndEstado(placa, 
+                RubroVehiculoEntity.EstadoRubro.valueOf(estado));
+        } else {
+            entities = repository.findByPlaca(placa);
+        }
+        
+        return entities.stream()
+                .map(mapper::toModel)
                 .toList();
     }
 }

@@ -35,13 +35,15 @@ paths:
           required: false
           schema:
             type: string
-            example: "impuesto"
+            enum: ["MULTA", "IMPUESTO", "INFRACCION"]
+            example: "IMPUESTO"
         - name: estado
           description: "Filtrar rubros por estado"
           in: query
           required: false
           schema:
             type: string
+            enum: ["PAGADO", "PENDIENTE"]
             example: "PENDIENTE"
 
       responses:
@@ -73,10 +75,12 @@ components:
           type: string
         tipo:
           type: string
+          enum: ["MULTA", "IMPUESTO", "INFRACCION"]
         valor:
           type: number
         estado:
           type: string
+          enum: ["PAGADO", "PENDIENTE"]
     ErrorValidacion:
       type: object
       properties:
