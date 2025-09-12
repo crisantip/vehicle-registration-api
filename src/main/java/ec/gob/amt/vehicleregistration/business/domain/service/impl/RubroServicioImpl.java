@@ -21,7 +21,7 @@ public class RubroServicioImpl implements RubroServicio {
     private final RubroVehiculoMapper mapper;
 
     @Override
-    public List<RubroVehiculo> obtenerRubros(String placa, String tipo, String estado) {
+    public List<RubroVehiculo> getRubros(String placa, String tipo, String estado) {
         List<RubroVehiculoEntity> entities;
         
         if (tipo != null && estado != null) {

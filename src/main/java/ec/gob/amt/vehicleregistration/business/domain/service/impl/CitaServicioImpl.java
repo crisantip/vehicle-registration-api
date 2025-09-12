@@ -35,14 +35,14 @@ public class CitaServicioImpl implements CitaServicio {
     private static final DateTimeFormatter FECHA_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @Override
-    public List<CitaResponse> obtenerCitas() {
+    public List<CitaResponse> getCitas() {
         return citaRepository.findAll().stream()
                 .map(citaMapper::toResponse)
                 .toList();
     }
 
     @Override
-    public CitaResponse crearCita(CitaRequest request) {
+    public CitaResponse createCita(CitaRequest request) {
         validarFechaValida(request.getFecha());
         validarRubrosPendientes(request.getCedula(), request.getPlaca());
         
@@ -62,7 +62,7 @@ public class CitaServicioImpl implements CitaServicio {
     }
     
     @Override
-    public void eliminarCita(Integer id) {
+    public void deleteCita(Integer id) {
         if (!citaRepository.existsById(id)) {
             throw new ValidationException("id", String.valueOf(id), "Cita no encontrada");
         }
@@ -78,7 +78,7 @@ public class CitaServicioImpl implements CitaServicio {
     }
 
     private void validarRubrosPendientes(String cedula, String placa) {
-        var rubrosPendientes = rubroServicio.obtenerRubros(placa, null, "PENDIENTE");
+        var rubrosPendientes = rubroServicio.getRubros(placa, null, "PENDIENTE");
         if (!rubrosPendientes.isEmpty()) {
             throw new BusinessException(String.format("El vehículo con placa %s del propietario con cédula %s tiene rubros pendientes de pago", placa, cedula));
         }

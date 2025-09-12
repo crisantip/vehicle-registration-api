@@ -23,7 +23,7 @@ public class CitaRecurso implements CitasApi {
 
     @Override
     public ResponseEntity<List<CitaResponse>> getCitas() {
-        var citas = citaServicio.obtenerCitas();
+        var citas = citaServicio.getCitas();
         if (citas.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -32,13 +32,13 @@ public class CitaRecurso implements CitasApi {
 
     @Override
     public ResponseEntity<CitaResponse> createCita(CitaRequest citaRequest) {
-        var cita = citaServicio.crearCita(citaRequest);
+        var cita = citaServicio.createCita(citaRequest);
         return new ResponseEntity<>(cita, CREATED);
     }
     
     @Override
     public ResponseEntity<Void> deleteCita(Integer id) {
-        citaServicio.eliminarCita(id);
+        citaServicio.deleteCita(id);
         return ResponseEntity.ok().build();
     }
 }

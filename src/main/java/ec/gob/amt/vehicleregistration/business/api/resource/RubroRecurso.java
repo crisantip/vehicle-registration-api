@@ -21,7 +21,7 @@ public class RubroRecurso implements RubrosApi {
     @Override
     public ResponseEntity<List<RubroVehiculo>> getRubros(String placa, String tipo, String estado) {
         try {
-            var rubros = rubroServicio.obtenerRubros(placa, tipo, estado);
+            var rubros = rubroServicio.getRubros(placa, tipo, estado);
             if (rubros.isEmpty()) {
                 return ResponseEntity.noContent().build();
             }

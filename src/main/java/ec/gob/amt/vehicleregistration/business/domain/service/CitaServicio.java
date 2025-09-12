@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface CitaServicio {
     
-    List<CitaResponse> obtenerCitas();
-    CitaResponse crearCita(CitaRequest request);
-    void eliminarCita(Integer id);
+    List<CitaResponse> getCitas();
+    CitaResponse createCita(CitaRequest request);
+    void deleteCita(Integer id);
 }
