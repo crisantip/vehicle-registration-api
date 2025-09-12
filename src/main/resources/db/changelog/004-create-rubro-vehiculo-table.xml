@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="004" author="csi">
+        <createTable tableName="rubro_vehiculo">
+            <column name="id_rubro" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="placa" type="VARCHAR(10)">
+                <constraints nullable="false" foreignKeyName="fk_rubro_vehiculo"
+                             referencedTableName="vehiculo" referencedColumnNames="placa"/>
+            </column>
+            <column name="rubro" type="VARCHAR(50)"/>
+            <column name="tipo" type="ENUM('MULTA','IMPUESTO','INFRACCION')"/>
+            <column name="valor" type="DECIMAL(10,2)"/>
+            <column name="estado" type="ENUM('PAGADO','PENDIENTE')"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

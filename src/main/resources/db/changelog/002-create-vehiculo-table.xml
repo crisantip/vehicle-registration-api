@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="002" author="csi">
+        <createTable tableName="vehiculo">
+            <column name="placa" type="VARCHAR(10)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="marca" type="VARCHAR(30)"/>
+            <column name="modelo" type="VARCHAR(30)"/>
+            <column name="anio" type="INT"/>
+            <column name="cedula" type="VARCHAR(10)">
+                <constraints nullable="false" foreignKeyName="fk_vehiculo_propietario"
+                             referencedTableName="propietario" referencedColumnNames="cedula"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

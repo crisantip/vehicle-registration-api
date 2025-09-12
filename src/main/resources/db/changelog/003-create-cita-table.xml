@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="003" author="csi">
+        <createTable tableName="cita">
+            <column name="id_cita" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="cedula" type="VARCHAR(10)">
+                <constraints nullable="false" foreignKeyName="fk_cita_propietario"
+                             referencedTableName="propietario" referencedColumnNames="cedula"/>
+            </column>
+            <column name="placa" type="VARCHAR(10)">
+                <constraints nullable="false" foreignKeyName="fk_cita_vehiculo"
+                             referencedTableName="vehiculo" referencedColumnNames="placa"/>
+            </column>
+            <column name="fecha" type="DATE"/>
+            <column name="hora" type="TIME"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

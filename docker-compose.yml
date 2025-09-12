@@ -1,4 +1,40 @@
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-matriculacion-vehicular
+    environment:
+      MYSQL_DATABASE: ${APP_CONFIG_DATABASE_NAME}
+      MYSQL_ROOT_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
+    ports:
+      - "${APP_CONFIG_DATABASE_PORT}:3306"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  liquibase:
+    image: liquibase/liquibase:4.33
+    container_name: liquibase-matriculacion-vehicular
+    volumes:
+      - ./src/main/resources/db/changelog:/liquibase/changelog
+    environment:
+      LIQUIBASE_COMMAND_CHANGELOG_FILE: db.changelog-master.xml
+      LIQUIBASE_COMMAND_URL: jdbc:mysql://${APP_CONFIG_DATABASE_SERVER}:${APP_CONFIG_DATABASE_PORT}/${APP_CONFIG_DATABASE_NAME}
+      LIQUIBASE_COMMAND_USERNAME: ${APP_CONFIG_DATABASE_USERNAME}
+      LIQUIBASE_COMMAND_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: "no"
+    command: |
+      sh -c '
+      if [ ! -f /liquibase/lib/mysql-connector-j.jar ]; then
+        curl -sL https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar -o /liquibase/lib/mysql-connector-j.jar
+      fi &&
+      liquibase --search-path=/liquibase/changelog update
+      '
+
   micro:
     image: csi/api-matriculacion-vehicular:latest
     container_name: api-matriculacion-vehicular
@@ -13,14 +49,7 @@ services:
       APP_CONFIG_DATABASE_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
     restart: unless-stopped
     depends_on:
-      - mysql
-
-  mysql:
-    image: mysql:8.0
-    container_name: mysql-matriculacion-vehicular
-    environment:
-      MYSQL_DATABASE: ${APP_CONFIG_DATABASE_NAME}
-      MYSQL_ROOT_PASSWORD: ${APP_CONFIG_DATABASE_PASSWORD}
-    ports:
-      - "${APP_CONFIG_DATABASE_PORT}:3306"
-    restart: unless-stopped
+      mysql:
+        condition: service_healthy
+      liquibase:
+        condition: service_completed_successfully

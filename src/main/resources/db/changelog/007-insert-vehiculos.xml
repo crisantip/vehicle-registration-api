@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="007" author="csi">
+        <insert tableName="vehiculo">
+            <column name="placa" value="ABC1234"/>
+            <column name="marca" value="Toyota"/>
+            <column name="modelo" value="Corolla"/>
+            <column name="anio" value="2024"/>
+            <column name="cedula" value="0102030405"/>
+        </insert>
+        <insert tableName="vehiculo">
+            <column name="placa" value="XYZ5678"/>
+            <column name="marca" value="Chevrolet"/>
+            <column name="modelo" value="Spark"/>
+            <column name="anio" value="2020"/>
+            <column name="cedula" value="1102233445"/>
+        </insert>
+        <insert tableName="vehiculo">
+            <column name="placa" value="MNO9876"/>
+            <column name="marca" value="Kia"/>
+            <column name="modelo" value="Sportage"/>
+            <column name="anio" value="2022"/>
+            <column name="cedula" value="1728394050"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

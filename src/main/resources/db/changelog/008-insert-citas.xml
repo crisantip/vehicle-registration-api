@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="008" author="csi">
+        <insert tableName="cita">
+            <column name="cedula" value="0102030405"/>
+            <column name="placa" value="ABC1234"/>
+            <column name="fecha" value="2025-09-20"/>
+            <column name="hora" value="09:00:00"/>
+        </insert>
+        <insert tableName="cita">
+            <column name="cedula" value="1102233445"/>
+            <column name="placa" value="XYZ5678"/>
+            <column name="fecha" value="2025-09-22"/>
+            <column name="hora" value="10:30:00"/>
+        </insert>
+        <insert tableName="cita">
+            <column name="cedula" value="1728394050"/>
+            <column name="placa" value="MNO9876"/>
+            <column name="fecha" value="2025-09-25"/>
+            <column name="hora" value="14:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="009" author="csi">
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="ABC1234"/>
+            <column name="rubro" value="Revisión Técnica Vehicular"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="36.50"/>
+            <column name="estado" value="PENDIENTE"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="ABC1234"/>
+            <column name="rubro" value="Impuesto vehicular SRI"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="1500.00"/>
+            <column name="estado" value="PAGADO"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="ABC1234"/>
+            <column name="rubro" value="Retraso Proceso de Matriculación"/>
+            <column name="tipo" value="Multa"/>
+            <column name="valor" value="25.00"/>
+            <column name="estado" value="PENDIENTE"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="MNO9876"/>
+            <column name="rubro" value="Revisión Técnica Vehicular"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="36.50"/>
+            <column name="estado" value="PAGADO"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="MNO9876"/>
+            <column name="rubro" value="Impuesto vehicular SRI"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="350.00"/>
+            <column name="estado" value="PAGADO"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="MNO9876"/>
+            <column name="rubro" value="Infracción AMT -  Estacionamiento indebido"/>
+            <column name="tipo" value="Infraccion"/>
+            <column name="valor" value="75.00"/>
+            <column name="estado" value="PENDIENTE"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="XYZ5678"/>
+            <column name="rubro" value="Revisión Técnica Vehicular"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="36.50"/>
+            <column name="estado" value="PAGADO"/>
+        </insert>
+        <insert tableName="rubro_vehiculo">
+            <column name="placa" value="XYZ5678"/>
+            <column name="rubro" value="Impuesto vehicular SRI"/>
+            <column name="tipo" value="Impuesto"/>
+            <column name="valor" value="750.00"/>
+            <column name="estado" value="PAGADO"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
