@@ -29,6 +29,20 @@ paths:
             example: 'PDA2023'
             title: "Placa del vehículo"
             description: "Formato requerido: 3 letras mayúsculas + 4 números"
+        - name: tipo
+          description: "Filtrar rubros por tipo"
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "impuesto"
+        - name: estado
+          description: "Filtrar rubros por estado"
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "PENDIENTE"
 
       responses:
         '200':

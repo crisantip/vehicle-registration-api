@@ -17,8 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 public class RubroServicioImpl implements RubroServicio {
 
     @Override
-    public List<RubroVehiculo> obtenerRubros(String placa) {
-        return List.of(
+    public List<RubroVehiculo> obtenerRubros(String placa, String tipo, String estado) {
+        var rubros = List.of(
                 new RubroVehiculo()
                         .nombre("SRI")
                         .tipo("impuesto")
@@ -30,5 +30,10 @@ public class RubroServicioImpl implements RubroServicio {
                         .valor(new BigDecimal(500))
                         .estado("PAGADO")
         );
+        
+        return rubros.stream()
+                .filter(rubro -> tipo == null || tipo.equals(rubro.getTipo()))
+                .filter(rubro -> estado == null || estado.equals(rubro.getEstado()))
+                .toList();
     }
 }
