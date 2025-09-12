@@ -61,6 +61,14 @@ public class CitaServicioImpl implements CitaServicio {
         return citaMapper.toResponse(savedEntity);
     }
     
+    @Override
+    public void eliminarCita(Integer id) {
+        if (!citaRepository.existsById(id)) {
+            throw new ValidationException("id", String.valueOf(id), "Cita no encontrada");
+        }
+        citaRepository.deleteById(id);
+    }
+    
     private void validarFechaValida(String fecha) {
         try {
             LocalDate.parse(fecha, FECHA_FORMATTER);

@@ -9,4 +9,5 @@ public interface CitaServicio {
     
     List<CitaResponse> obtenerCitas();
     CitaResponse crearCita(CitaRequest request);
+    void eliminarCita(Integer id);
 }

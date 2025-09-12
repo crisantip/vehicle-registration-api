@@ -122,6 +122,33 @@ paths:
         '500':
           description: Error interno del servidor
 
+  /citas/{id}:
+    delete:
+      tags:
+        - Citas
+      summary: Eliminar una cita
+      operationId: deleteCita
+      description: Elimina una cita por su ID
+      parameters:
+        - name: id
+          description: "ID de la cita a eliminar"
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Cita eliminada exitosamente
+        '404':
+          description: Cita no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Error interno del servidor
+
 components:
   schemas:
     RubroVehiculo:

@@ -35,4 +35,10 @@ public class CitaRecurso implements CitasApi {
         var cita = citaServicio.crearCita(citaRequest);
         return new ResponseEntity<>(cita, CREATED);
     }
+    
+    @Override
+    public ResponseEntity<Void> deleteCita(Integer id) {
+        citaServicio.eliminarCita(id);
+        return ResponseEntity.ok().build();
+    }
 }
