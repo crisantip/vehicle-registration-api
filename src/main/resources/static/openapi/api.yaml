@@ -9,6 +9,8 @@ servers:
 tags:
   - name: Rubros
     description: Rubros asociados a los vehículos
+  - name: Citas
+    description: Gestión de citas para revisión técnica
 
 paths:
   /rubros/{placa}:
@@ -66,6 +68,41 @@ paths:
         '500':
           description: Error al obtener rubros
 
+  /citas:
+    post:
+      tags:
+        - Citas
+      summary: Crear una nueva cita
+      operationId: createCita
+      description: Crea una nueva cita para revisión técnica vehicular
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CitaRequest'
+      responses:
+        '201':
+          description: Cita creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorValidacion'
+        '409':
+          description: Vehículo tiene rubros pendientes de pago
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorValidacion'
+        '500':
+          description: Error interno del servidor
+
 components:
   schemas:
     RubroVehiculo:
@@ -93,3 +130,49 @@ components:
         valorRecibido:
           type: string
           example: "abc123"
+    CitaRequest:
+      type: object
+      required:
+        - cedula
+        - placa
+        - fecha
+        - hora
+      properties:
+        cedula:
+          type: string
+          pattern: "^[0-9]{10}$"
+          example: "1234567890"
+          description: "Cédula del propietario (10 dígitos)"
+        placa:
+          type: string
+          pattern: "^[A-Z]{3}[0-9]{4}$"
+          example: "PDA2023"
+          description: "Placa del vehículo (3 letras mayúsculas + 4 números)"
+        fecha:
+          type: string
+          pattern: "^[0-3][0-9]/[0-1][0-9]/[0-9]{4}$"
+          example: "15/12/2024"
+          description: "Fecha de la cita en formato dd/MM/yyyy"
+        hora:
+          type: string
+          pattern: "^(0[8-9]|1[0-7]):00:00$"
+          example: "14:00:00"
+          description: "Hora de la cita en formato hh:00:00 (08:00:00 a 17:00:00)"
+    CitaResponse:
+      type: object
+      properties:
+        idCita:
+          type: integer
+          example: 1
+        cedula:
+          type: string
+          example: "1234567890"
+        placa:
+          type: string
+          example: "PDA2023"
+        fecha:
+          type: string
+          example: "15/12/2024"
+        hora:
+          type: string
+          example: "14:00:00"

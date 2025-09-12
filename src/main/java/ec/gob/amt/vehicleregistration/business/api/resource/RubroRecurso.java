@@ -2,11 +2,11 @@ package ec.gob.amt.vehicleregistration.business.api.resource;
 
 import java.util.List;
 
-import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import ec.gob.amt.vehicleregistration.api.RubrosApi;
+import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
 import ec.gob.amt.vehicleregistration.model.RubroVehiculo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
