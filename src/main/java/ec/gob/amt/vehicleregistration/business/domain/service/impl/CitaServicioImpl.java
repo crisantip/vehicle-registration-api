@@ -34,7 +34,6 @@ public class CitaServicioImpl implements CitaServicio {
     @Override
     public CitaResponse crearCita(CitaRequest request) {
         validarFechaValida(request.getFecha());
-        validarHoraValida(request.getHora());
         validarRubrosPendientes(request.getPlaca());
         
         PropietarioEntity propietario = propietarioRepository.findById(request.getCedula())
@@ -46,7 +45,7 @@ public class CitaServicioImpl implements CitaServicio {
         entity.setPropietario(propietario);
         entity.setVehiculo(vehiculo);
         entity.setFecha(LocalDate.parse(request.getFecha(), FECHA_FORMATTER));
-        entity.setHora(LocalTime.parse(request.getHora()));
+        entity.setHora(LocalTime.of(request.getHora(), 0));
         
         CitaEntity savedEntity = citaRepository.save(entity);
         return citaMapper.toResponse(savedEntity);
@@ -60,13 +59,7 @@ public class CitaServicioImpl implements CitaServicio {
         }
     }
     
-    private void validarHoraValida(String hora) {
-        try {
-            LocalTime.parse(hora);
-        } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Hora inválida: " + hora);
-        }
-    }
+
     
     private void validarRubrosPendientes(String placa) {
         var rubrosPendientes = rubroServicio.obtenerRubros(placa, null, "PENDIENTE");

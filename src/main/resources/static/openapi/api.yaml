@@ -154,10 +154,11 @@ components:
           example: "15/12/2024"
           description: "Fecha de la cita en formato dd/MM/yyyy"
         hora:
-          type: string
-          pattern: "^(0[8-9]|1[0-7]):00:00$"
-          example: "14:00:00"
-          description: "Hora de la cita en formato hh:00:00 (08:00:00 a 17:00:00)"
+          type: integer
+          minimum: 8
+          maximum: 17
+          example: 14
+          description: "Hora de la cita (8 a 17)"
     CitaResponse:
       type: object
       properties:

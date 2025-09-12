@@ -3,6 +3,7 @@ package ec.gob.amt.vehicleregistration.business.api.exception;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.coyote.BadRequestException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -20,6 +21,13 @@ import static org.springframework.http.HttpStatus.BAD_REQUEST;
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ResponseStatus(BAD_REQUEST)
+    @ExceptionHandler(BadRequestException.class)
+    @ResponseBody
+    public ErrorMessage badRequest(Throwable exception) {
+        return new ErrorMessage(exception.toString(), exception.getMessage(), BAD_REQUEST.value());
+    }
 
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ErrorValidacion> handleConstraintViolation(ConstraintViolationException ex) {
