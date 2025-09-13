@@ -14,5 +14,7 @@
     <include file="007-insert-vehiculos.xml"/>
     <include file="008-insert-citas.xml"/>
     <include file="009-insert-rubros-vehiculos.xml"/>
+    <include file="010-create-security-tables.xml"/>
+    <include file="011-insert-security.xml"/>
 
 </databaseChangeLog>

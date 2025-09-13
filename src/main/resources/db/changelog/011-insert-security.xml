@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="011-1" author="csi">
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="1"/>
+            <column name="NAME" value="RUBROS_LISTAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="2"/>
+            <column name="NAME" value="CITAS_CREAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="3"/>
+            <column name="NAME" value="CITAS_LISTAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="4"/>
+            <column name="NAME" value="CITAS_ELIMINAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="5"/>
+            <column name="NAME" value="MATRICULAS_CREAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="6"/>
+            <column name="NAME" value="MATRICULAS_LISTAR"/>
+        </insert>
+        <insert tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" valueNumeric="7"/>
+            <column name="NAME" value="MATRICULAS_ACTUALIZAR"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="011-2" author="csi">
+        <insert tableName="SEG_USER">
+            <column name="USER_ID" valueNumeric="1"/>
+            <column name="USER_NAME" value="ADMIN"/>
+            <column name="PASSWORD" value="$2a$10$7tAg1jzqCsVYdJNtjeIOwu.1mJH0xoZq9mMQvhm3tFC8TPjLM9bBC"/>
+            <column name="NAME" value="Administrador"/>
+        </insert>
+        <insert tableName="SEG_USER">
+            <column name="USER_ID" valueNumeric="2"/>
+            <column name="USER_NAME" value="VENTANILLA"/>
+            <column name="PASSWORD" value="$2a$10$7tAg1jzqCsVYdJNtjeIOwu.1mJH0xoZq9mMQvhm3tFC8TPjLM9bBC"/>
+            <column name="NAME" value="Usuario de Ventanilla"/>
+        </insert>
+        <insert tableName="SEG_USER">
+            <column name="USER_ID" valueNumeric="3"/>
+            <column name="USER_NAME" value="TALLER"/>
+            <column name="PASSWORD" value="$2a$10$7tAg1jzqCsVYdJNtjeIOwu.1mJH0xoZq9mMQvhm3tFC8TPjLM9bBC"/>
+            <column name="NAME" value="Usuario del Taller RTV"/>
+        </insert>
+        <insert tableName="SEG_USER">
+            <column name="USER_ID" valueNumeric="4"/>
+            <column name="USER_NAME" value="PROPIETARIO"/>
+            <column name="PASSWORD" value="$2a$10$7tAg1jzqCsVYdJNtjeIOwu.1mJH0xoZq9mMQvhm3tFC8TPjLM9bBC"/>
+            <column name="NAME" value="Propietario del vehículo"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="011-3" author="csi">
+        <sql>
+            INSERT INTO SEG_USER_AUTHORITY (USER_ID, AUTHORITY_ID)
+            SELECT 1, AUTHORITY_ID FROM SEG_AUTHORITY;
+        </sql>
+    </changeSet>
+
+    <changeSet id="011-4" author="csi">
+        <sql>
+            INSERT INTO SEG_USER_AUTHORITY (USER_ID, AUTHORITY_ID)
+            SELECT 2, AUTHORITY_ID FROM SEG_AUTHORITY
+            WHERE NAME IN ('RUBROS_LISTAR', 'CITAS_LISTAR', 'MATRICULAS_CREAR', 'MATRICULAS_LISTAR', 'MATRICULAS_ACTUALIZAR');
+        </sql>
+    </changeSet>
+
+    <changeSet id="011-5" author="csi">
+        <sql>
+            INSERT INTO SEG_USER_AUTHORITY (USER_ID, AUTHORITY_ID)
+            SELECT 3, AUTHORITY_ID FROM SEG_AUTHORITY
+            WHERE NAME IN ('MATRICULAS_ACTUALIZAR');
+        </sql>
+    </changeSet>
+
+    <changeSet id="011-6" author="csi">
+        <sql>
+            INSERT INTO SEG_USER_AUTHORITY (USER_ID, AUTHORITY_ID)
+            SELECT 4, AUTHORITY_ID FROM SEG_AUTHORITY
+            WHERE NAME IN ('RUBROS_LISTAR', 'CITAS_CREAR', 'CITAS_LISTAR', 'CITAS_ELIMINAR', 'MATRICULAS_LISTAR');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

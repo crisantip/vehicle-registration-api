@@ -9,9 +9,20 @@ spring:
     password: ${app.config.database.password}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
+
+logging:
+  level:
+    org.hibernate.SQL: TRACE
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.transaction: TRACE
+    org.springframework.orm.jpa: TRACE
 
 springdoc:
   swagger-ui:
     url: /openapi/api.yaml
+
+token:
+  signing:
+    key: R2FsYXh5VHJhaW5pbmdPbk1vZGVGdWxsU3RhY2syMDI1

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="010-1" author="seg">
+        <createTable tableName="SEG_AUTHORITY">
+            <column name="AUTHORITY_ID" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="010-2" author="seg">
+        <createTable tableName="SEG_USER">
+            <column name="USER_ID" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="USER_NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PASSWORD" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="010-3" author="seg">
+        <createTable tableName="SEG_USER_AUTHORITY">
+            <column name="USER_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="AUTHORITY_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <addPrimaryKey tableName="SEG_USER_AUTHORITY" 
+                       columnNames="USER_ID,AUTHORITY_ID"/>
+        
+        <addForeignKeyConstraint constraintName="FK_USER_AUTH"
+                                 baseTableName="SEG_USER_AUTHORITY"
+                                 baseColumnNames="USER_ID"
+                                 referencedTableName="SEG_USER"
+                                 referencedColumnNames="USER_ID"/>
+        
+        <addForeignKeyConstraint constraintName="FK_AUTH_USER"
+                                 baseTableName="SEG_USER_AUTHORITY"
+                                 baseColumnNames="AUTHORITY_ID"
+                                 referencedTableName="SEG_AUTHORITY"
+                                 referencedColumnNames="AUTHORITY_ID"/>
+    </changeSet>
+
+    <changeSet id="010-4" author="seg">
+        <createView viewName="USER_AUTHORITIES">
+            <![CDATA[
+            SELECT u.USER_ID, u.USER_NAME, u.NAME AS NOMBRE,
+                   a.AUTHORITY_ID, a.NAME AS AUTHORITY_NAME
+            FROM SEG_USER u
+            JOIN SEG_USER_AUTHORITY ua ON u.USER_ID = ua.USER_ID
+            JOIN SEG_AUTHORITY a ON ua.AUTHORITY_ID = a.AUTHORITY_ID
+            ORDER BY u.USER_ID, a.AUTHORITY_ID
+            ]]>
+        </createView>
+    </changeSet>
+
+</databaseChangeLog>

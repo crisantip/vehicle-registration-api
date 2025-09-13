@@ -13,6 +13,8 @@ tags:
     description: Gestión de citas para revisión técnica
   - name: Matriculas
     description: Gestión de matrículas vehiculares
+  - name: Autenticación
+    description: Operaciones para login y generación de JWT
 
 paths:
   /rubros/{placa}:
@@ -256,7 +258,39 @@ paths:
         '500':
           description: Error interno del servidor
 
+  /auth/login:
+    post:
+      tags:
+        - Autenticación
+      summary: Iniciar sesión.
+      operationId: authLogin
+      description: Autenticación del sistema
+      security: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '403':
+          description: No autorizado para acceder a este recurso
+        '500':
+          description: Error al autenticarse
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     RubroVehiculo:
       type: object
@@ -408,3 +442,23 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RubroVehiculo'
+
+    AuthRequest:
+      type: object
+      required:
+        - userName
+        - password
+      properties:
+        userName:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+
+security:
+  - bearerAuth: []
