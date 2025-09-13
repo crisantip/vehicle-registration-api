@@ -25,8 +25,8 @@ public class MatriculaDetalleMapper {
         // Propietario
         MatriculaDetalleResponsePropietario propietario = new MatriculaDetalleResponsePropietario();
         propietario.cedula(entity.getVehiculo().getPropietario().getCedula());
-        propietario.nombre(entity.getVehiculo().getPropietario().getNombres());
-        propietario.telefono(entity.getVehiculo().getPropietario().getApellidos());
+        propietario.nombres(entity.getVehiculo().getPropietario().getNombres());
+        propietario.apellidos(entity.getVehiculo().getPropietario().getApellidos());
         response.propietario(propietario);
         
         // Vehículo

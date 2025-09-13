@@ -16,6 +16,7 @@ import ec.gob.amt.vehicleregistration.model.MatriculaRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -30,17 +31,21 @@ public class MatriculaServicioImpl implements MatriculaServicio {
     private final RubroServicio rubroServicio;
 
     @Override
+    @Transactional
     public MatriculaResponse createMatricula(MatriculaRequest request) {
+
+        rubroServicio.validarRubrosPendientes(request.getPlaca());
+
         VehiculoEntity vehiculo = vehiculoRepository.findById(request.getPlaca())
             .orElseThrow(() -> new ValidationException("placa", request.getPlaca(), "Vehículo no encontrado"));
-        
+
         int anioActual = LocalDate.now().getYear();
-        
+
         boolean existeMatricula = matriculaRepository.existsByVehiculoPlacaAndAnio(request.getPlaca(), anioActual);
         if (existeMatricula) {
             throw new BusinessException(String.format("Ya existe una matrícula para el vehículo %s en el año %d", request.getPlaca(), anioActual));
         }
-        
+
         MatriculaVehiculoEntity entity = new MatriculaVehiculoEntity();
         entity.setVehiculo(vehiculo);
         entity.setAnio(anioActual);

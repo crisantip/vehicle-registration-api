@@ -423,15 +423,12 @@ components:
             cedula:
               type: string
               example: "1234567890"
-            nombre:
+            nombres:
               type: string
-              example: "Juan Pérez"
-            telefono:
+              example: "Juan Carlos"
+            apellidos:
               type: string
-              example: "0987654321"
-            email:
-              type: string
-              example: "juan@email.com"
+              example: "Ortega Lasso"
         vehiculo:
           type: object
           properties:
@@ -447,9 +444,6 @@ components:
             anio:
               type: integer
               example: 2020
-            color:
-              type: string
-              example: "Blanco"
         rubros:
           type: array
           items:

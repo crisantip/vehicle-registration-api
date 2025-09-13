@@ -15,6 +15,7 @@ import ec.gob.amt.vehicleregistration.model.CitaRequest;
 import ec.gob.amt.vehicleregistration.model.CitaResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -42,10 +43,12 @@ public class CitaServicioImpl implements CitaServicio {
     }
 
     @Override
+    @Transactional
     public CitaResponse createCita(CitaRequest request) {
+
+        rubroServicio.validarRubrosPendientes(request.getPlaca());
         validarFechaValida(request.getFecha());
-        validarRubrosPendientes(request.getCedula(), request.getPlaca());
-        
+
         PropietarioEntity propietario = propietarioRepository.findById(request.getCedula())
             .orElseThrow(() -> new ValidationException("cedula", request.getCedula(), "Propietario no encontrado"));
         VehiculoEntity vehiculo = vehiculoRepository.findById(request.getPlaca())
@@ -77,10 +80,5 @@ public class CitaServicioImpl implements CitaServicio {
         }
     }
 
-    private void validarRubrosPendientes(String cedula, String placa) {
-        var rubrosPendientes = rubroServicio.getRubros(placa, null, "PENDIENTE");
-        if (!rubrosPendientes.isEmpty()) {
-            throw new BusinessException(String.format("El vehículo con placa %s del propietario con cédula %s tiene rubros pendientes de pago", placa, cedula));
-        }
-    }
+
 }

@@ -3,6 +3,7 @@ package ec.gob.amt.vehicleregistration.business.domain.service.impl;
 import java.util.List;
 
 import ec.gob.amt.vehicleregistration.business.data.model.entities.RubroVehiculoEntity;
+import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
 import ec.gob.amt.vehicleregistration.business.data.repository.RubroVehiculoRepository;
 import ec.gob.amt.vehicleregistration.business.domain.mapper.RubroVehiculoMapper;
 import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
@@ -41,5 +42,13 @@ public class RubroServicioImpl implements RubroServicio {
         return entities.stream()
                 .map(mapper::toModel)
                 .toList();
+    }
+    
+    @Override
+    public void validarRubrosPendientes(String placa) {
+        var rubrosPendientes = getRubros(placa, null, "PENDIENTE");
+        if (!rubrosPendientes.isEmpty()) {
+            throw new BusinessException(String.format("El vehículo con placa %s tiene rubros pendientes de pago", placa));
+        }
     }
 }
