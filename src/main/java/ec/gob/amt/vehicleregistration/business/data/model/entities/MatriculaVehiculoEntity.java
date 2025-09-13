@@ -25,22 +25,9 @@ public class MatriculaVehiculoEntity {
     private EstadoMatricula estado;
     
     public enum EstadoMatricula {
-        @Column(name = "REVISION DOCUMENTOS")
-        REVISION_DOCUMENTOS("REVISION DOCUMENTOS"),
-        @Column(name = "RECHAZADO RTV")
-        RECHAZADO_RTV("RECHAZADO RTV"),
-        @Column(name = "APROBADO RTV")
-        APROBADO_RTV("APROBADO RTV"),
-        MATRICULADO("MATRICULADO");
-        
-        private final String valor;
-        
-        EstadoMatricula(String valor) {
-            this.valor = valor;
-        }
-        
-        public String getValor() {
-            return valor;
-        }
+        REVISION_DOCUMENTOS,
+        RECHAZADO_RTV,
+        APROBADO_RTV,
+        MATRICULADO
     }
 }

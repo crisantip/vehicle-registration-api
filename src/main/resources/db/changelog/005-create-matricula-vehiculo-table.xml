@@ -15,7 +15,7 @@
                              referencedTableName="vehiculo" referencedColumnNames="placa"/>
             </column>
             <column name="anio" type="INT"/>
-            <column name="estado" type="ENUM('REVISION DOCUMENTOS','RECHAZADO RTV','APROBADO RTV','MATRICULADO')"/>
+            <column name="estado" type="ENUM('REVISION_DOCUMENTOS','RECHAZADO_RTV','APROBADO_RTV','MATRICULADO')"/>
         </createTable>
     </changeSet>
 
