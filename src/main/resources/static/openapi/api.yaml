@@ -454,6 +454,18 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RubroVehiculo'
+        observaciones:
+          type: array
+          items:
+            type: object
+            properties:
+              observacion:
+                type: string
+                example: "Documentos completos"
+              fechaCreacion:
+                type: string
+                format: date-time
+                example: "2024-12-15T14:30:00"
 
     AuthRequest:
       type: object

@@ -92,6 +92,8 @@ public class MatriculaServicioImpl implements MatriculaServicio {
         MatriculaVehiculoEntity matricula = matriculaRepository.findByVehiculoPlacaAndAnio(placa, anioActual)
             .orElseThrow(() -> new ValidationException("placa", placa, "Matrícula no encontrada para el año actual"));
         
-        return matriculaDetalleMapper.toDetalleResponse(matricula, rubroServicio.getRubros(placa, null, null));
+        var observaciones = observacionRepository.findByMatriculaIdMatriculaOrderByFechaCreacionDesc(matricula.getIdMatricula());
+        
+        return matriculaDetalleMapper.toDetalleResponse(matricula, rubroServicio.getRubros(placa, null, null), observaciones);
     }
 }
