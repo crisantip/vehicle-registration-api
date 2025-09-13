@@ -99,7 +99,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<BusinessError> handleBusiness(BusinessException ex) {
         BusinessError error = new BusinessError(ex.getMessage());
-        return ResponseEntity.unprocessableEntity().body(error);
+        return ResponseEntity.status(409).body(error);
     }
     
     @ExceptionHandler(IllegalStateException.class)
