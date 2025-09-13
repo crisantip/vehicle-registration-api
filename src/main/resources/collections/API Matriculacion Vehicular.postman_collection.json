@@ -1,0 +1,527 @@
+{
+	"info": {
+		"_postman_id": "56158116-a308-4ec4-accb-5f1c0fdf2a44",
+		"name": "API Matriculacion Vehicular",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7287736",
+		"_collection_link": "https://cloudy-sunset-486081.postman.co/workspace/AMT~9b823fa5-c362-4b67-aed4-9f3db180568c/collection/7287736-56158116-a308-4ec4-accb-5f1c0fdf2a44?action=share&source=collection_link&creator=7287736"
+	},
+	"item": [
+		{
+			"name": "RUBROS",
+			"item": [
+				{
+					"name": "PorPlacaCorrectaExistente",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "es-ec",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "localhost:8282/rubros/ABC1234",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"ABC1234"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PorPlacaIncorrecta",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "es-ec",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "localhost:8282/rubros/1BC1234",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"1BC1234"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PorPlacaNoExistente",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "es-ec",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "localhost:8282/rubros/PCH2299",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"PCH2299"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PorPlacaCorrectaExistente_FiltroTipo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8282/rubros/MNO9876?tipo=INFRACCION",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"MNO9876"
+							],
+							"query": [
+								{
+									"key": "tipo",
+									"value": "INFRACCION"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PorPlacaCorrectaExistente_FiltroEstado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8282/rubros/XYZ5678?estado=PENDIENTE",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"XYZ5678"
+							],
+							"query": [
+								{
+									"key": "estado",
+									"value": "PENDIENTE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PorPlacaCorrectaExistente_FiltroTipoYEstado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8282/rubros/ABC1234?tipo=MULTA&estado=PENDIENTE",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"rubros",
+								"ABC1234"
+							],
+							"query": [
+								{
+									"key": "tipo",
+									"value": "MULTA"
+								},
+								{
+									"key": "estado",
+									"value": "PENDIENTE"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "CITAS",
+			"item": [
+				{
+					"name": "ErrorFormato",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"40/09/2025\",\n    \"hora\": \"05\",\n    \"cedula\": \"ABC46527CC\",\n    \"placa\": \"PFC2087\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ErrorFechaNoValida",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"39/09/2025\",\n    \"hora\": \"08\",\n    \"cedula\": \"1718254855\",\n    \"placa\": \"PFC2087\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ErrorPropietarioNoEncontrado",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"10/09/2025\",\n    \"hora\": \"08\",\n    \"cedula\": \"1718254855\",\n    \"placa\": \"PFC2087\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ErrorVehiculoNoEncontrado",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"10/09/2025\",\n    \"hora\": \"17\",\n    \"cedula\": \"0102030405\",\n    \"placa\": \"PCC2085\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ErrorRubrosPendientesDePago",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"10/09/2025\",\n    \"hora\": \"17\",\n    \"cedula\": \"1728394050\",\n    \"placa\": \"MNO9876\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Correcto",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fecha\": \"12/09/2025\",\n    \"hora\": \"17\",\n    \"cedula\": \"0102030405\",\n    \"placa\": \"XYZ5678\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Todas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8282/citas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CancelarCita",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8282/citas/4",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"citas",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "MATRICULAS",
+			"item": [
+				{
+					"name": "Crear",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"placa\": \"ABC1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/matriculas",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"matriculas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ActualizarEstadoAprovadoRTV",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"estado\": \"APROBADO_RTV\",\n    \"observaciones\": [\n        \"Corrige las observaciones pendientes\"\n    ]   \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/matriculas/XYZ5678/estado",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"matriculas",
+								"XYZ5678",
+								"estado"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DetalleMatricula",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8282/matriculas/XYZ5678",
+							"host": [
+								"localhost"
+							],
+							"port": "8282",
+							"path": [
+								"matriculas",
+								"XYZ5678"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH",
+			"item": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
