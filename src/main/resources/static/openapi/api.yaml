@@ -180,6 +180,50 @@ paths:
         '500':
           description: Error interno del servidor
 
+  /matriculas/{placa}/estado:
+    put:
+      tags:
+        - Matriculas
+      summary: Actualizar estado de matrícula
+      operationId: updateMatriculaEstado
+      description: Actualiza el estado de una matrícula por placa (año actual)
+      parameters:
+        - name: placa
+          description: "Placa del vehículo"
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[A-Z]{3}[0-9]{4}$"
+            example: "PDA2023"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatriculaEstadoRequest'
+      responses:
+        '200':
+          description: Estado actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatriculaResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '404':
+          description: Matrícula no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Error interno del servidor
+
 components:
   schemas:
     RubroVehiculo:
@@ -280,3 +324,13 @@ components:
           type: string
           enum: ["REVISION_DOCUMENTOS", "RECHAZADO_RTV", "APROBADO_RTV", "MATRICULADO"]
           example: "REVISION_DOCUMENTOS"
+    MatriculaEstadoRequest:
+      type: object
+      required:
+        - estado
+      properties:
+        estado:
+          type: string
+          enum: ["REVISION_DOCUMENTOS", "RECHAZADO_RTV", "APROBADO_RTV", "MATRICULADO"]
+          example: "APROBADO_RTV"
+          description: "Nuevo estado de la matrícula"

@@ -8,6 +8,7 @@ import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessExceptio
 import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
 import ec.gob.amt.vehicleregistration.business.domain.mapper.MatriculaMapper;
 import ec.gob.amt.vehicleregistration.business.domain.service.MatriculaServicio;
+import ec.gob.amt.vehicleregistration.model.MatriculaEstadoRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaResponse;
 import lombok.AllArgsConstructor;
@@ -41,6 +42,19 @@ public class MatriculaServicioImpl implements MatriculaServicio {
         entity.setEstado(MatriculaVehiculoEntity.EstadoMatricula.REVISION_DOCUMENTOS);
         
         MatriculaVehiculoEntity savedEntity = matriculaRepository.save(entity);
+        return matriculaMapper.toResponse(savedEntity);
+    }
+    
+    @Override
+    public MatriculaResponse updateMatriculaEstado(String placa, MatriculaEstadoRequest request) {
+        int anioActual = LocalDate.now().getYear();
+        
+        MatriculaVehiculoEntity matricula = matriculaRepository.findByVehiculoPlacaAndAnio(placa, anioActual)
+            .orElseThrow(() -> new ValidationException("placa", placa, "Matrícula no encontrada para el año actual"));
+        
+        matricula.setEstado(MatriculaVehiculoEntity.EstadoMatricula.valueOf(request.getEstado().name()));
+        
+        MatriculaVehiculoEntity savedEntity = matriculaRepository.save(matricula);
         return matriculaMapper.toResponse(savedEntity);
     }
 }
