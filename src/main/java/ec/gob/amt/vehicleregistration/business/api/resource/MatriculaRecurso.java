@@ -2,6 +2,7 @@ package ec.gob.amt.vehicleregistration.business.api.resource;
 
 import ec.gob.amt.vehicleregistration.api.MatriculasApi;
 import ec.gob.amt.vehicleregistration.business.domain.service.MatriculaServicio;
+import ec.gob.amt.vehicleregistration.model.MatriculaDetalleResponse;
 import ec.gob.amt.vehicleregistration.model.MatriculaEstadoRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaResponse;
@@ -27,5 +28,11 @@ public class MatriculaRecurso implements MatriculasApi {
     public ResponseEntity<MatriculaResponse> updateMatriculaEstado(String placa, MatriculaEstadoRequest matriculaEstadoRequest) {
         var matricula = matriculaServicio.updateMatriculaEstado(placa, matriculaEstadoRequest);
         return ResponseEntity.ok(matricula);
+    }
+    
+    @Override
+    public ResponseEntity<MatriculaDetalleResponse> getMatriculaDetalle(String placa) {
+        var detalle = matriculaServicio.getMatriculaDetalle(placa);
+        return ResponseEntity.ok(detalle);
     }
 }

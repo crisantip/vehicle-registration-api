@@ -6,8 +6,11 @@ import ec.gob.amt.vehicleregistration.business.data.repository.MatriculaVehiculo
 import ec.gob.amt.vehicleregistration.business.data.repository.VehiculoRepository;
 import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
 import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
+import ec.gob.amt.vehicleregistration.business.domain.mapper.MatriculaDetalleMapper;
 import ec.gob.amt.vehicleregistration.business.domain.mapper.MatriculaMapper;
 import ec.gob.amt.vehicleregistration.business.domain.service.MatriculaServicio;
+import ec.gob.amt.vehicleregistration.business.domain.service.RubroServicio;
+import ec.gob.amt.vehicleregistration.model.MatriculaDetalleResponse;
 import ec.gob.amt.vehicleregistration.model.MatriculaEstadoRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaRequest;
 import ec.gob.amt.vehicleregistration.model.MatriculaResponse;
@@ -23,6 +26,8 @@ public class MatriculaServicioImpl implements MatriculaServicio {
     private final MatriculaVehiculoRepository matriculaRepository;
     private final VehiculoRepository vehiculoRepository;
     private final MatriculaMapper matriculaMapper;
+    private final MatriculaDetalleMapper matriculaDetalleMapper;
+    private final RubroServicio rubroServicio;
 
     @Override
     public MatriculaResponse createMatricula(MatriculaRequest request) {
@@ -56,5 +61,15 @@ public class MatriculaServicioImpl implements MatriculaServicio {
         
         MatriculaVehiculoEntity savedEntity = matriculaRepository.save(matricula);
         return matriculaMapper.toResponse(savedEntity);
+    }
+    
+    @Override
+    public MatriculaDetalleResponse getMatriculaDetalle(String placa) {
+        int anioActual = LocalDate.now().getYear();
+        
+        MatriculaVehiculoEntity matricula = matriculaRepository.findByVehiculoPlacaAndAnio(placa, anioActual)
+            .orElseThrow(() -> new ValidationException("placa", placa, "Matrícula no encontrada para el año actual"));
+        
+        return matriculaDetalleMapper.toDetalleResponse(matricula, rubroServicio.getRubros(placa, null, null));
     }
 }

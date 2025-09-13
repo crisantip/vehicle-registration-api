@@ -1,0 +1,45 @@
+package ec.gob.amt.vehicleregistration.business.domain.mapper;
+
+import ec.gob.amt.vehicleregistration.business.data.model.entities.MatriculaVehiculoEntity;
+import ec.gob.amt.vehicleregistration.model.MatriculaDetalleResponse;
+import ec.gob.amt.vehicleregistration.model.MatriculaDetalleResponsePropietario;
+import ec.gob.amt.vehicleregistration.model.MatriculaDetalleResponseVehiculo;
+import ec.gob.amt.vehicleregistration.model.RubroVehiculo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class MatriculaDetalleMapper {
+    
+    @Autowired
+    private MatriculaMapper matriculaMapper;
+    
+    public MatriculaDetalleResponse toDetalleResponse(MatriculaVehiculoEntity entity, List<RubroVehiculo> rubros) {
+        MatriculaDetalleResponse response = new MatriculaDetalleResponse();
+        
+        // Matrícula
+        response.matricula(matriculaMapper.toResponse(entity));
+        
+        // Propietario
+        MatriculaDetalleResponsePropietario propietario = new MatriculaDetalleResponsePropietario();
+        propietario.cedula(entity.getVehiculo().getPropietario().getCedula());
+        propietario.nombre(entity.getVehiculo().getPropietario().getNombres());
+        propietario.telefono(entity.getVehiculo().getPropietario().getApellidos());
+        response.propietario(propietario);
+        
+        // Vehículo
+        MatriculaDetalleResponseVehiculo vehiculo = new MatriculaDetalleResponseVehiculo();
+        vehiculo.placa(entity.getVehiculo().getPlaca());
+        vehiculo.marca(entity.getVehiculo().getMarca());
+        vehiculo.modelo(entity.getVehiculo().getModelo());
+        vehiculo.anio(entity.getVehiculo().getAnio());
+        response.vehiculo(vehiculo);
+        
+        // Rubros
+        response.rubros(rubros);
+        
+        return response;
+    }
+}

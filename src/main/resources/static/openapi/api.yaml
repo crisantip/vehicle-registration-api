@@ -224,6 +224,38 @@ paths:
         '500':
           description: Error interno del servidor
 
+  /matriculas/{placa}:
+    get:
+      tags:
+        - Matriculas
+      summary: Consultar matrícula con detalles completos
+      operationId: getMatriculaDetalle
+      description: Obtiene información completa de la matrícula incluyendo propietario, vehículo y rubros
+      parameters:
+        - name: placa
+          description: "Placa del vehículo"
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[A-Z]{3}[0-9]{4}$"
+            example: "PDA2023"
+      responses:
+        '200':
+          description: Detalles completos de la matrícula
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatriculaDetalleResponse'
+        '404':
+          description: Matrícula no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Error interno del servidor
+
 components:
   schemas:
     RubroVehiculo:
@@ -334,3 +366,45 @@ components:
           enum: ["REVISION_DOCUMENTOS", "RECHAZADO_RTV", "APROBADO_RTV", "MATRICULADO"]
           example: "APROBADO_RTV"
           description: "Nuevo estado de la matrícula"
+    MatriculaDetalleResponse:
+      type: object
+      properties:
+        matricula:
+          $ref: '#/components/schemas/MatriculaResponse'
+        propietario:
+          type: object
+          properties:
+            cedula:
+              type: string
+              example: "1234567890"
+            nombre:
+              type: string
+              example: "Juan Pérez"
+            telefono:
+              type: string
+              example: "0987654321"
+            email:
+              type: string
+              example: "juan@email.com"
+        vehiculo:
+          type: object
+          properties:
+            placa:
+              type: string
+              example: "PDA2023"
+            marca:
+              type: string
+              example: "Toyota"
+            modelo:
+              type: string
+              example: "Corolla"
+            anio:
+              type: integer
+              example: 2020
+            color:
+              type: string
+              example: "Blanco"
+        rubros:
+          type: array
+          items:
+            $ref: '#/components/schemas/RubroVehiculo'
