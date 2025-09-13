@@ -10,11 +10,12 @@
     <include file="003-create-cita-table.xml"/>
     <include file="004-create-rubro-vehiculo-table.xml"/>
     <include file="005-create-matricula-vehiculo-table.xml"/>
-    <include file="006-insert-propietarios.xml"/>
-    <include file="007-insert-vehiculos.xml"/>
-    <include file="008-insert-citas.xml"/>
-    <include file="009-insert-rubros-vehiculos.xml"/>
-    <include file="010-create-security-tables.xml"/>
-    <include file="011-insert-security.xml"/>
+    <include file="006-create-observacion-matricula-table.xml"/>
+    <include file="007-insert-propietarios.xml"/>
+    <include file="008-insert-vehiculos.xml"/>
+    <include file="009-insert-citas.xml"/>
+    <include file="010-insert-rubros-vehiculos.xml"/>
+    <include file="011-create-security-tables.xml"/>
+    <include file="012-insert-security.xml"/>
 
 </databaseChangeLog>

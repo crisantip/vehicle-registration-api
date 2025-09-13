@@ -1,8 +1,10 @@
 package ec.gob.amt.vehicleregistration.business.domain.service.impl;
 
 import ec.gob.amt.vehicleregistration.business.data.model.entities.MatriculaVehiculoEntity;
+import ec.gob.amt.vehicleregistration.business.data.model.entities.ObservacionMatriculaEntity;
 import ec.gob.amt.vehicleregistration.business.data.model.entities.VehiculoEntity;
 import ec.gob.amt.vehicleregistration.business.data.repository.MatriculaVehiculoRepository;
+import ec.gob.amt.vehicleregistration.business.data.repository.ObservacionMatriculaRepository;
 import ec.gob.amt.vehicleregistration.business.data.repository.VehiculoRepository;
 import ec.gob.amt.vehicleregistration.business.domain.exception.BusinessException;
 import ec.gob.amt.vehicleregistration.business.domain.exception.ValidationException;
@@ -19,12 +21,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
 public class MatriculaServicioImpl implements MatriculaServicio {
 
     private final MatriculaVehiculoRepository matriculaRepository;
+    private final ObservacionMatriculaRepository observacionRepository;
     private final VehiculoRepository vehiculoRepository;
     private final MatriculaMapper matriculaMapper;
     private final MatriculaDetalleMapper matriculaDetalleMapper;
@@ -56,15 +60,28 @@ public class MatriculaServicioImpl implements MatriculaServicio {
     }
     
     @Override
+    @Transactional
     public MatriculaResponse updateMatriculaEstado(String placa, MatriculaEstadoRequest request) {
         int anioActual = LocalDate.now().getYear();
         
         MatriculaVehiculoEntity matricula = matriculaRepository.findByVehiculoPlacaAndAnio(placa, anioActual)
             .orElseThrow(() -> new ValidationException("placa", placa, "Matrícula no encontrada para el año actual"));
         
+        // Actualizar estado
         matricula.setEstado(MatriculaVehiculoEntity.EstadoMatricula.valueOf(request.getEstado().name()));
-        
         MatriculaVehiculoEntity savedEntity = matriculaRepository.save(matricula);
+        
+        // Guardar observaciones si existen
+        if (request.getObservaciones() != null && !request.getObservaciones().isEmpty()) {
+            for (String obs : request.getObservaciones()) {
+                ObservacionMatriculaEntity observacion = new ObservacionMatriculaEntity();
+                observacion.setMatricula(savedEntity);
+                observacion.setObservacion(obs);
+                observacion.setFechaCreacion(LocalDateTime.now());
+                observacionRepository.save(observacion);
+            }
+        }
+        
         return matriculaMapper.toResponse(savedEntity);
     }
     

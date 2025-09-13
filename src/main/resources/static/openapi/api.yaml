@@ -412,6 +412,12 @@ components:
           enum: ["REVISION_DOCUMENTOS", "RECHAZADO_RTV", "APROBADO_RTV", "MATRICULADO"]
           example: "APROBADO_RTV"
           description: "Nuevo estado de la matrícula"
+        observaciones:
+          type: array
+          items:
+            type: string
+          example: ["Documentos completos", "RTV aprobada"]
+          description: "Lista de observaciones opcionales"
     MatriculaDetalleResponse:
       type: object
       properties:
