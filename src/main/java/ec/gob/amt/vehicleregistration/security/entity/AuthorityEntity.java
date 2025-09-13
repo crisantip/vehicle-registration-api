@@ -7,15 +7,15 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "SEG_AUTHORITY")
+@Table(name = "seg_authority")
 @Data
 public class AuthorityEntity{
 
     @Id
-    @Column(name = "AUTHORITY_ID")
+    @Column(name = "authority_id")
     private Long id = 0L;
 
-    @Column(name = "NAME")
+    @Column(name = "name")
     private String name = "";
 
 }

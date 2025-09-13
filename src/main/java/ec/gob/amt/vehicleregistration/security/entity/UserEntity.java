@@ -18,26 +18,26 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "SEG_USER")
+@Table(name = "seg_user")
 public class UserEntity {
     @Id
-    @Column(name = "USER_ID")
+    @Column(name = "user_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "USER_NAME")
+    @Column(name = "user_name")
     private String userName;
 
-    @Column(name = "PASSWORD")
+    @Column(name = "password")
     private String password;
 
-    @Column(name = "NAME")
+    @Column(name = "name")
     private String name;
 
     // Many to Many
     @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinTable(name = "SEG_USER_AUTHORITY", joinColumns = {@JoinColumn(name = "USER_ID")}, inverseJoinColumns = {
-            @JoinColumn(name = "AUTHORITY_ID")})
+    @JoinTable(name = "seg_user_authority", joinColumns = {@JoinColumn(name = "user_id")}, inverseJoinColumns = {
+            @JoinColumn(name = "authority_id")})
     private Set<AuthorityEntity> authorities = new HashSet<>();
 
 }
